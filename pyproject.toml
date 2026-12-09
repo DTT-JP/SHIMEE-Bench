@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shimee-bench"
+version = "2.0.0"
+description = "SHIMEE-Bench: learning & retention benchmark for Japanese IMEs and LLM-based IMEs"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = []  # running the benchmark needs only the standard library
+
+[project.optional-dependencies]
+# only for (re)generating / deep-validating the dataset; versions pinned for reproducibility
+dev = [
+  "sudachipy==0.7.0",
+  "sudachidict_core==20261015",
+  "jamdict==0.1a11.post2",
+  "jamdict-data==1.5",
+]
+
+[project.scripts]
+shimee-bench = "shimee_bench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["shimee_bench*"]
